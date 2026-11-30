@@ -2,23 +2,23 @@
  * 자동 갱신 결과. crawler/crawl.py 가 매일 만든다. 직접 고치지 않는다.
  */
 window.FINDER_AUTO = {
-  "updated_at": "2026-11-30 19:03",
+  "updated_at": "2026-11-30 19:14",
   "sources": {
     "haksa": {
       "ok": true,
-      "at": "2026-11-30 19:03",
+      "at": "2026-11-30 19:14",
       "events": 74,
       "matched": 8
     },
     "janghak": {
       "ok": true,
-      "at": "2026-11-30 19:03",
+      "at": "2026-11-30 19:14",
       "rows": 20,
       "added": 13
     },
     "colleges": {
       "ok": true,
-      "at": "2026-11-30 19:03",
+      "at": "2026-11-30 19:14",
       "boards": 13,
       "read": 13,
       "added": 8
