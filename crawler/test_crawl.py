@@ -19,9 +19,15 @@ HAKSA = """
 <tr><th>1월</th>
   <td>1. 6.(수) - 1.13.(수)<br>1. 5.(화) - 1.11.(월)</td>
   <td>2027학년도 1학기 복학신청<br>2027학년도 1학기 전과 신청</td></tr>
+<tr><th>5월</th>
+  <td>5.26.(화) - 6. 5.(금)</td>
+  <td>사회봉사학점 인정 신청</td></tr>
 <tr><th>11월</th>
   <td>11.23.(월) - 11.27.(금)<br>11.23.(월) - 12. 4. (금)</td>
   <td>기초교과대학영어 이수면제 신청</td></tr>
+<tr><th>11월</th>
+  <td>11.23.(월) - 12. 4.(금)</td>
+  <td>사회봉사학점 인정 신청</td></tr>
 </tbody></table>
 """
 
@@ -61,7 +67,7 @@ class HaksaTest(unittest.TestCase):
         self.assertIn("2027학년도 1학기 복학신청", names)
         # 날짜 2줄·행사 1줄인 11월 행은 짝이 안 맞으므로 버린다
         self.assertNotIn("기초교과대학영어 이수면제 신청", names)
-        self.assertEqual(len(ev), 7)
+        self.assertEqual(len(ev), 9)
 
     def test_match_schedule(self):
         url = "https://haksa/view.do?menuNo=21200042"
@@ -74,9 +80,16 @@ class HaksaTest(unittest.TestCase):
              "period": {"start": None, "end": None}},
             {"id": "d", "name": "2027학년도 1학기 복학 신청", "official_url": "https://other",
              "period": {"start": None, "end": None}},
+            {"id": "e", "name": "사회봉사학점 인정 신청", "official_url": url,
+             "period": {"start": "2026-11-23", "end": "2026-12-03"}},
+            {"id": "f", "name": "사회봉사학점 인정 신청", "official_url": url,
+             "period": {"start": None, "end": None}},
         ]
-        updates, matched = crawl.match_schedule(items, crawl.parse_haksa(HAKSA, 2026), url)
-        self.assertEqual(sorted(matched), ["a", "b", "c"])
+        updates, matched = crawl.match_schedule(items, crawl.parse_haksa(HAKSA, 2026), url, dt.date(2026, 11, 30))
+        self.assertEqual(sorted(matched), ["a", "b", "c", "e", "f"])
+        # 같은 이름이 1·2학기에 있으면 지금 기간과 가까운 2학기 쪽 / 기간이 비면 아직 안 끝난 쪽
+        self.assertEqual(updates["e"]["end"], "2026-12-04")
+        self.assertEqual(updates["f"]["start"], "2026-11-23")
         self.assertNotIn("a", updates)  # 같으면 바꾸지 않음
         self.assertEqual(updates["b"]["start"], "2026-12-29")
         self.assertEqual(updates["c"]["end"], "2027-01-13")

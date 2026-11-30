@@ -130,25 +130,39 @@ def parse_haksa(html, base_year):
     return events
 
 
-def match_schedule(items, events, haksa_url):
+def match_schedule(items, events, haksa_url, today=None):
     """학사일정을 원문으로 둔 항목과 행사 이름을 맞춰, 기간이 다르면 바꿀 값을 돌려준다."""
     key = re.search(r"menuNo=\d+", haksa_url).group(0)
-    def find(name):
-        # 1) 기호만 뺀 이름이 같음 → 2) 괄호 내용까지 뺀 이름이 같음 → 3) 한쪽이 다른 쪽을 포함(후보가 하나일 때만)
+    today = today or today_kst()
+    def closest(hits, item):
+        # 같은 이름이 1학기·2학기에 모두 있으면, 지금 적힌 기간과 가장 가까운 쪽을 고른다.
+        # 지금 기간이 비어 있으면 아직 끝나지 않은 것 중 가장 이른 것을 고른다.
+        cur = (item.get("period") or {}).get("start") or (item.get("period") or {}).get("end")
+        if cur:
+            c = dt.date.fromisoformat(cur)
+            return min(hits, key=lambda ev: abs((dt.date.fromisoformat(ev["start"]) - c).days))
+        upcoming = [ev for ev in hits if ev["end"] >= today.isoformat()]
+        return min(upcoming or hits, key=lambda ev: ev["start"])
+
+    def find(item):
+        # 1) 기호만 뺀 이름이 같음 → 2) 괄호 내용까지 뺀 이름이 같음 → 3) 한쪽이 다른 쪽을 포함
+        name = item["name"]
         for drop in (False, True):
             hits = [ev for ev in events if norm(ev["name"], drop) == norm(name, drop)]
             if hits:
-                return hits[0]
+                return closest(hits, item)
         a = norm(name, True)
         hits = [ev for ev in events if len(norm(ev["name"], True)) >= 4
                 and (norm(ev["name"], True) in a or a in norm(ev["name"], True))]
-        return hits[0] if len(hits) == 1 else None
+        if len({norm(ev["name"], True) for ev in hits}) == 1:  # 서로 다른 행사가 걸리면 포기
+            return closest(hits, item)
+        return None
 
     updates, matched = {}, []
     for item in items:
         if key not in (item.get("official_url") or ""):
             continue
-        ev = find(item["name"])
+        ev = find(item)
         if not ev:
             continue
         matched.append(item["id"])
@@ -313,7 +327,7 @@ def main(offline=False):
         events = parse_haksa(fetch(h["url"]), h["academic_year"])
         if not events:
             raise RuntimeError("학사일정 표를 찾지 못함(페이지 구조가 바뀌었을 수 있음)")
-        updates, matched = match_schedule(items, events, h["url"])
+        updates, matched = match_schedule(items, events, h["url"], today)
         auto["period_updates"] = updates
         auto["sources"]["haksa"] = {"ok": True, "at": auto["updated_at"], "events": len(events), "matched": len(matched)}
         report.append("- 학사일정: 행사 %d개 읽음, 찾기표 항목 %d개와 이름이 맞음, 기간이 바뀐 항목 %d개"
