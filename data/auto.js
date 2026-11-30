@@ -2,17 +2,17 @@
  * 자동 갱신 결과. crawler/crawl.py 가 매일 만든다. 직접 고치지 않는다.
  */
 window.FINDER_AUTO = {
-  "updated_at": "2026-11-30 10:41",
+  "updated_at": "2026-11-30 10:43",
   "sources": {
     "haksa": {
       "ok": true,
-      "at": "2026-11-30 10:41",
+      "at": "2026-11-30 10:43",
       "events": 74,
       "matched": 9
     },
     "janghak": {
       "ok": true,
-      "at": "2026-11-30 10:41",
+      "at": "2026-11-30 10:43",
       "rows": 20,
       "added": 12
     }
@@ -22,16 +22,6 @@ window.FINDER_AUTO = {
       "start": "2026-04-27",
       "end": "2026-05-01",
       "source_name": "교직 이수 신청, 교직 복수전공 이수 신청"
-    },
-    "item-05": {
-      "start": "2026-05-25",
-      "end": "2026-05-29",
-      "source_name": "기초교과 대학영어 이수면제 신청"
-    },
-    "item-07": {
-      "start": "2026-05-26",
-      "end": "2026-06-05",
-      "source_name": "사회봉사학점 인정 신청"
     }
   },
   "new_items": [
