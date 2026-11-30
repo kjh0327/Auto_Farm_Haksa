@@ -210,6 +210,7 @@ def parse_janghak_list(html):
             "title": title,
             "category": category,
             "posted": "-".join(posted.groups()),
+            "href": (a.get("href") or "").strip(),
         })
     return rows
 
@@ -291,6 +292,117 @@ def build_new_items(rows, items, view_url, today, max_age_days):
 
 
 # ---------------------------------------------------------------------------
+# 3. 단과대학 공지 게시판 (장학 게시판과 같은 게시판 시스템)
+# ---------------------------------------------------------------------------
+
+# 제목에 이런 말이 있어야 넣는다(행사·교수 소식 등은 뺀다)
+COLLEGE_KEEP = re.compile(r"신청|모집|장학|마감|접수|선발|지원")
+COLLEGE_DROP = re.compile(r"채용|합격자|결과\s*발표|교육생|봉사자|참여자\s*모집|서포터즈|기자단")
+
+
+def board_view_url(list_url, board_id):
+    base = list_url.split("?")[0].replace("list.do", "view.do")
+    menu = re.search(r"menuNo=\d+", list_url)
+    return base + "?" + (menu.group(0) + "&" if menu else "") + "boardId=" + board_id
+
+
+def college_category(title):
+    if "장학" in title:
+        return "학교 밖 장학" if "재단" in title else "장학"
+    if re.search(r"교환|해외|파견|어학연수", title):
+        return "교환·해외"
+    return "학사 절차"
+
+
+def build_college_items(rows, college, list_url, today, max_age_days):
+    """한 단과대 게시판 목록 → 후보 항목. 본부 공지를 끌어와 보여 주는 줄(다른 주소로 가는 링크)은 뺀다."""
+    from urllib.parse import urlparse
+    host = urlparse(list_url).netloc
+    out = []
+    for r in rows:
+        href = r.get("href") or ""
+        if href.startswith("http") and urlparse(href).netloc != host:
+            continue  # 본부 게시판 글을 그대로 끌어온 줄
+        posted = dt.date.fromisoformat(r["posted"])
+        if posted > today or (today - posted).days > max_age_days:
+            continue  # 상단 고정용 미래 날짜, 오래된 글
+        title = r["title"]
+        if not COLLEGE_KEEP.search(title) or COLLEGE_DROP.search(title):
+            continue
+        start, end = period_from_title(title, r["posted"])
+        if end and dt.date.fromisoformat(end) < today:
+            continue
+        url = board_view_url(list_url, r["board_id"])
+        out.append({
+            "id": "auto-college-" + r["board_id"],
+            "name": title,
+            "name_en": "",
+            "category": college_category(title),
+            "colleges": [college],
+            "years": ["전체"],
+            "foreign_eligible": "원문 확인",
+            "extra_conditions": ["자동 수집 공지"],
+            "period": {"start": start, "end": end, "always_open": False},
+            "summary": college + " 공지 게시판 새 글. 대상·조건은 원문에서 확인",
+            "documents": [],
+            "steps": [college + " 공지 원문과 첨부 파일에서 신청 방법 확인"],
+            "contact": {
+                "department": college + " 행정실(원문 확인)",
+                "route": "공개 자료로 확인되지 않음",
+                "source_url": url,
+                "checked_date": today.isoformat(),
+            },
+            "official_url": url,
+            "checked_date": today.isoformat(),
+            "checked_by": "자동 수집(팀원 확인 전)",
+            "status": "후보(미확인)",
+            "note": "매일 0시 " + college + " 공지 게시판에서 자동으로 가져온 글. 게시일 " + r["posted"]
+                    + (". 기간은 제목에서 읽음" if end else ". 신청 기간은 원문 확인"),
+            "auto": {"source": "college", "posted": r["posted"]},
+        })
+    return out
+
+
+def title_key(title):
+    """같은 공지인지 비교하려고 제목을 줄인다: 괄호 속, 강조 기호, '학년도·안내' 같은 말, 기호를 뺀다."""
+    s = re.sub(r"\[[^\]]*\]|\([^)]*\)|⭐[^⭐]*⭐", "", title or "")
+    s = re.sub(r"학년도|년도|안내|공지|공고", "", s)
+    return re.sub(r"[^0-9A-Za-z가-힣]", "", s)
+
+
+def same_notice(a, b):
+    ka, kb = title_key(a), title_key(b)
+    if len(ka) < 4 or len(kb) < 4:
+        return ka == kb
+    ga = {ka[i:i + 2] for i in range(len(ka) - 1)}
+    gb = {kb[i:i + 2] for i in range(len(kb) - 1)}
+    inter = len(ga & gb)
+    return inter / min(len(ga), len(gb)) >= 0.8 and inter / len(ga | gb) >= 0.4
+
+
+def merge_college_items(college_items, other_names):
+    """단과대마다 다시 올린 같은 공지를 하나로 합친다.
+    - 장학 게시판·찾기표에 이미 있는 공지와 같으면 뺀다(그쪽이 전체 대상 원본).
+    - 여러 단과대에 같은 글이 있으면 한 항목으로 합치고 단과대 목록을 늘린다.
+    """
+    merged = []
+    for it in college_items:
+        if any(same_notice(it["name"], n) for n in other_names):
+            continue
+        twin = next((m for m in merged if same_notice(it["name"], m["name"])), None)
+        if twin:
+            for c in it["colleges"]:
+                if c not in twin["colleges"]:
+                    twin["colleges"].append(c)
+            continue
+        merged.append(it)
+    for m in merged:
+        if len(m["colleges"]) > 1:
+            m["summary"] = ", ".join(m["colleges"]) + " 공지 게시판에 올라온 글. 대상·조건은 원문에서 확인"
+    return merged
+
+
+# ---------------------------------------------------------------------------
 # 실행
 # ---------------------------------------------------------------------------
 
@@ -319,6 +431,7 @@ def main(offline=False):
         "sources": dict(prev.get("sources") or {}),
         "period_updates": prev.get("period_updates") or {},
         "new_items": prev.get("new_items") or [],
+        "college_items": prev.get("college_items") or [],
     }
     report = ["## 찾기표 자동 갱신 " + auto["updated_at"] + " (KST)", ""]
 
@@ -363,6 +476,40 @@ def main(offline=False):
         auto["new_items"] = [it for it in auto["new_items"]
                              if not (it["period"].get("end") and it["period"]["end"] < today.isoformat())]
         report.append("- 장학 게시판: 읽기 실패, 지난 결과 유지 (%s)" % e)
+
+    # 3. 단과대학 공지
+    c = CONFIG.get("colleges") or {}
+    if c.get("boards"):
+        prev_by_college = {}
+        for it in prev.get("college_items") or []:
+            for col in it["colleges"]:
+                prev_by_college.setdefault(col, []).append(it)
+        college_items, failed_colleges, read = [], [], 0
+        for b in c["boards"]:
+            try:
+                if offline:
+                    raise RuntimeError("오프라인 실행")
+                rows = parse_janghak_list(fetch(b["list_url"]))
+                if not rows:
+                    raise RuntimeError("목록을 찾지 못함")
+                read += 1
+                college_items += build_college_items(rows, b["college"], b["list_url"], today, c["max_age_days"])
+            except Exception as e:  # noqa: BLE001
+                failed_colleges.append("%s(%s)" % (b["college"], str(e)[:60]))
+                # 못 읽은 단과대는 지난 결과 중 마감 안 지난 것을 그대로 쓴다
+                college_items += [dict(it, colleges=[b["college"]]) for it in prev_by_college.get(b["college"], [])
+                                  if not (it["period"].get("end") and it["period"]["end"] < today.isoformat())]
+        names = [it["name"] for it in items] + [it["name"] for it in auto["new_items"]]
+        auto["college_items"] = merge_college_items(college_items, names)
+        auto["sources"]["colleges"] = {"ok": not failed_colleges, "at": auto["updated_at"],
+                                       "boards": len(c["boards"]), "read": read, "added": len(auto["college_items"])}
+        if failed_colleges:
+            auto["sources"]["colleges"]["error"] = ", ".join(failed_colleges)[:300]
+        report.append("- 단과대 게시판: %d곳 중 %d곳 읽음, 새 후보 %d개%s"
+                      % (len(c["boards"]), read, len(auto["college_items"]),
+                         (" (못 읽음: " + ", ".join(failed_colleges) + ")") if failed_colleges else ""))
+        for it in auto["college_items"]:
+            report.append("  - [%s] %s (마감 %s)" % ("·".join(it["colleges"]), it["name"], it["period"]["end"] or "모름"))
 
     write_auto(auto)
     summary(report)

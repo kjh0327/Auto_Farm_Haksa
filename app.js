@@ -187,7 +187,7 @@ function formatPeriod(item) {
 /**
  * 자동 갱신 결과(data/auto.js 의 window.FINDER_AUTO)를 팀이 정리한 항목 위에 덧씌운다.
  * - period_updates: 학사일정에서 읽은 새 기간으로 해당 항목의 시작·마감을 바꾼다.
- * - new_items: 장학 게시판의 새 공지(후보). 같은 id가 이미 있으면 넣지 않는다.
+ * - new_items, college_items: 장학 게시판·단과대 게시판의 새 공지(후보). 같은 id가 이미 있으면 넣지 않는다.
  * 원래 items 배열은 바꾸지 않고 새 배열을 돌려준다.
  */
 function applyAuto(items, auto) {
@@ -204,7 +204,9 @@ function applyAuto(items, auto) {
   });
   const ids = {};
   out.forEach(function (item) { ids[item.id] = true; });
-  (Array.isArray(auto.new_items) ? auto.new_items : []).forEach(function (item) {
+  const added = [].concat(Array.isArray(auto.new_items) ? auto.new_items : [],
+    Array.isArray(auto.college_items) ? auto.college_items : []);
+  added.forEach(function (item) {
     if (item && item.id && !ids[item.id]) { ids[item.id] = true; out.push(item); }
   });
   return out;

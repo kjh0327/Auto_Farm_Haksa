@@ -116,12 +116,13 @@
   var merged = F.applyAuto(base, {
     updated_at: "2026-11-30 00:00",
     period_updates: { a: { start: "2026-12-02", end: "2026-12-22" } },
-    new_items: [item("auto-1"), item("b")]
+    new_items: [item("auto-1"), item("b")],
+    college_items: [item("auto-c1", { colleges: ["문과대학"] })]
   });
   check("학사일정에서 읽은 기간으로 바뀐다", merged[0].period.start === "2026-12-02" && merged[0].period.end === "2026-12-22");
   check("기간을 바꾸면 참고 메모에 남긴다", /자동으로 고침\(2026-11-30\)/.test(merged[0].note));
   check("원래 항목 배열은 그대로다", base[0].period.start === "2026-12-01");
-  check("새 공지는 뒤에 붙고, 같은 id는 두 번 넣지 않는다", same(ids(merged), ["a", "b", "auto-1"]));
+  check("새 공지·단과대 공지는 뒤에 붙고, 같은 id는 두 번 넣지 않는다", same(ids(merged), ["a", "b", "auto-1", "auto-c1"]));
   check("자동 갱신 파일이 없으면 원래 항목 그대로", same(ids(F.applyAuto(base, undefined)), ["a", "b"]));
 
   console.log("\n결과: 통과 " + passed + "개 / 실패 " + failed + "개");

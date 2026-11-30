@@ -8,5 +8,63 @@
     "view_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId={board_id}",
     "pages": 2,
     "max_age_days": 45
+  },
+  "colleges": {
+    "_note": "단과대 공지 게시판(장학 게시판과 같은 시스템만). 의과·음악·간호는 아직 없음",
+    "max_age_days": 45,
+    "boards": [
+      {
+        "college": "문과대학",
+        "list_url": "https://human.khu.ac.kr/human_kor/user/bbs/BMSR00040/list.do?menuNo=15800019"
+      },
+      {
+        "college": "정경대학",
+        "list_url": "https://khsma.khu.ac.kr/khsma/user/bbs/BMSR00040/list.do?menuNo=500020"
+      },
+      {
+        "college": "정경대학",
+        "list_url": "https://khsma.khu.ac.kr/khsma/user/bbs/BMSR00040/list.do?menuNo=500021"
+      },
+      {
+        "college": "경영대학",
+        "list_url": "https://kbiz.khu.ac.kr/biz_kor/user/bbs/BMSR00040/list.do?menuNo=14500101"
+      },
+      {
+        "college": "호텔관광대학",
+        "list_url": "https://hot.khu.ac.kr/hot20_kor/user/bbs/BMSR00040/list.do?menuNo=10900107"
+      },
+      {
+        "college": "이과대학",
+        "list_url": "https://science.khu.ac.kr/science_kor/user/bbs/BMSR00040/list.do?menuNo=1200037"
+      },
+      {
+        "college": "생활과학대학",
+        "list_url": "https://che.khu.ac.kr/che/user/bbs/BMSR00040/list.do?menuNo=12700018"
+      },
+      {
+        "college": "한의과대학",
+        "list_url": "https://kmc.khu.ac.kr/kmc_kor/user/bbs/BMSR00040/list.do?menuNo=4200052"
+      },
+      {
+        "college": "치과대학",
+        "list_url": "https://dental.khu.ac.kr/dental_kor/user/bbs/BMSR00040/list.do?menuNo=16700050"
+      },
+      {
+        "college": "약학대학",
+        "list_url": "https://pharm.khu.ac.kr/pharm_kor/user/bbs/BMSR00040/list.do?menuNo=3900106"
+      },
+      {
+        "college": "미술대학",
+        "list_url": "https://khuart.khu.ac.kr/khuart/user/bbs/BMSR00040/list.do?menuNo=1400031"
+      },
+      {
+        "college": "무용학부",
+        "list_url": "https://dance.khu.ac.kr/dance/user/bbs/BMSR00040/list.do?menuNo=300049"
+      },
+      {
+        "college": "자율전공학부",
+        "list_url": "https://globaleminence.khu.ac.kr/globaleminence/user/bbs/BMSR00040/list.do?menuNo=19100012"
+      }
+    ]
   }
 }

@@ -125,5 +125,48 @@ class JanghakTest(unittest.TestCase):
         self.assertEqual(out[0]["official_url"], "https://example/view.do?boardId=560001")
 
 
+COLLEGE = """
+<table><tbody>
+<tr><td>공지</td><td>공통</td><td><a href="javascript:view('561001');">2027학년도 1학기 교내장학금 신청안내</a></td><td>2026-11-25</td></tr>
+<tr><td>공지</td><td>공통</td><td><a href="javascript:view('561002');">★ 학부 WEBZINE 창간호 안내</a></td><td>2031-12-31</td></tr>
+<tr><td>대학</td><td>서울</td><td><a href="https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&amp;boardId=323064">외국인 재학생 학생증 신청 안내</a></td><td>2026-11-14</td></tr>
+<tr><td>12</td><td>공통</td><td><a href="javascript:view('561003');">2027학년도 1학기 학부-대학원 연계과정 신청 안내</a></td><td>2026-11-17</td></tr>
+<tr><td>11</td><td>공통</td><td><a href="javascript:view('561004');">경희 구성원을 위한 기획 음악회 안내</a></td><td>2026-11-27</td></tr>
+<tr><td>10</td><td>공통</td><td><a href="javascript:view('561005');">[추천채용] 신입사원 모집</a></td><td>2026-11-27</td></tr>
+</tbody></table>
+"""
+LIST = "https://che.khu.ac.kr/che/user/bbs/BMSR00040/list.do?menuNo=12700018"
+
+
+class CollegeTest(unittest.TestCase):
+    def build(self, college="생활과학대학"):
+        rows = crawl.parse_janghak_list(COLLEGE)
+        return crawl.build_college_items(rows, college, LIST, dt.date(2026, 11, 30), 45)
+
+    def test_filter(self):
+        out = self.build()
+        # 미래 날짜 고정글, 본부 글 끌어온 줄, 행사, 채용은 빠진다
+        self.assertEqual([i["id"] for i in out], ["auto-college-561001", "auto-college-561003"])
+        self.assertEqual(out[0]["colleges"], ["생활과학대학"])
+        self.assertEqual(out[0]["category"], "장학")
+        self.assertEqual(out[1]["category"], "학사 절차")
+        self.assertEqual(out[0]["official_url"],
+                         "https://che.khu.ac.kr/che/user/bbs/BMSR00040/view.do?menuNo=12700018&boardId=561001")
+
+    def test_same_notice(self):
+        f = crawl.same_notice
+        self.assertTrue(f("2027학년도 1학기 교내장학금 신청안내",
+                          "⭐중요⭐2027-1학기 교내장학금 신청 안내(2026.11.24.(화) ~ 2027.1.10.(일))"))
+        self.assertTrue(f("교내장학금(재학생 통합)신청 안내(2027-1학기)", "2027학년도 1학기 교내장학금 신청안내"))
+        self.assertFalse(f("2027학년도 1학기 교내장학금 신청안내", "2027학년도 1학기 학부-대학원 연계과정 신청 안내"))
+
+    def test_merge(self):
+        a, b = self.build("생활과학대학"), self.build("약학대학")
+        # 교내장학금은 장학 게시판에 이미 있으므로 빠지고, 연계과정은 두 단과대가 한 항목으로 합쳐진다
+        merged = crawl.merge_college_items(a + b, ["⭐중요⭐2027-1학기 교내장학금 신청 안내(2026.11.24.(화) ~ 2027.1.10.(일))"])
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["colleges"], ["생활과학대학", "약학대학"])
+
+
 if __name__ == "__main__":
     unittest.main()
