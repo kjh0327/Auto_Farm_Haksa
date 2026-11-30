@@ -140,7 +140,10 @@ def match_schedule(items, events, haksa_url, today=None):
         cur = (item.get("period") or {}).get("start") or (item.get("period") or {}).get("end")
         if cur:
             c = dt.date.fromisoformat(cur)
-            return min(hits, key=lambda ev: abs((dt.date.fromisoformat(ev["start"]) - c).days))
+            gap = lambda ev: abs((dt.date.fromisoformat(ev["start"]) - c).days)  # noqa: E731
+            best = min(hits, key=gap)
+            # 두 달 넘게 떨어진 행사뿐이면 다른 학기 것이므로 바꾸지 않는다
+            return best if gap(best) <= 60 else None
         upcoming = [ev for ev in hits if ev["end"] >= today.isoformat()]
         return min(upcoming or hits, key=lambda ev: ev["start"])
 
@@ -150,7 +153,7 @@ def match_schedule(items, events, haksa_url, today=None):
         for drop in (False, True):
             hits = [ev for ev in events if norm(ev["name"], drop) == norm(name, drop)]
             if hits:
-                return closest(hits, item)
+                return closest(hits, item)  # None이면 이 항목은 그대로 둔다
         a = norm(name, True)
         hits = [ev for ev in events if len(norm(ev["name"], True)) >= 4
                 and (norm(ev["name"], True) in a or a in norm(ev["name"], True))]

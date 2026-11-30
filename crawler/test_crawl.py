@@ -84,9 +84,11 @@ class HaksaTest(unittest.TestCase):
              "period": {"start": "2026-11-23", "end": "2026-12-03"}},
             {"id": "f", "name": "사회봉사학점 인정 신청", "official_url": url,
              "period": {"start": None, "end": None}},
+            {"id": "g", "name": "사회봉사학점 인정 신청", "official_url": url,
+             "period": {"start": "2026-02-20", "end": "2026-02-27"}},
         ]
         updates, matched = crawl.match_schedule(items, crawl.parse_haksa(HAKSA, 2026), url, dt.date(2026, 11, 30))
-        self.assertEqual(sorted(matched), ["a", "b", "c", "e", "f"])
+        self.assertEqual(sorted(matched), ["a", "b", "c", "e", "f"])  # g는 가장 가까운 것도 석 달 차이라 안 맞춤
         # 같은 이름이 1·2학기에 있으면 지금 기간과 가까운 2학기 쪽 / 기간이 비면 아직 안 끝난 쪽
         self.assertEqual(updates["e"]["end"], "2026-12-04")
         self.assertEqual(updates["f"]["start"], "2026-11-23")
