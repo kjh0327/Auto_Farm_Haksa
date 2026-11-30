@@ -2,26 +2,26 @@
  * 자동 갱신 결과. crawler/crawl.py 가 매일 만든다. 직접 고치지 않는다.
  */
 window.FINDER_AUTO = {
-  "updated_at": "2026-11-30 19:00",
+  "updated_at": "2026-11-30 19:03",
   "sources": {
     "haksa": {
       "ok": true,
-      "at": "2026-11-30 19:00",
+      "at": "2026-11-30 19:03",
       "events": 74,
       "matched": 8
     },
     "janghak": {
       "ok": true,
-      "at": "2026-11-30 19:00",
+      "at": "2026-11-30 19:03",
       "rows": 20,
       "added": 13
     },
     "colleges": {
       "ok": true,
-      "at": "2026-11-30 19:00",
+      "at": "2026-11-30 19:03",
       "boards": 13,
       "read": 13,
-      "added": 13
+      "added": 8
     }
   },
   "period_updates": {},
@@ -690,129 +690,6 @@ window.FINDER_AUTO = {
       }
     },
     {
-      "id": "auto-college-560548",
-      "name": "[혁신기획팀]2027학년도 WCPD(World Class Post Doctoral) 박사후연구원 국외연수 지원사업 신청 안내",
-      "name_en": "",
-      "category": "학사 절차",
-      "colleges": [
-        "경영대학"
-      ],
-      "years": [
-        "전체"
-      ],
-      "foreign_eligible": "원문 확인",
-      "extra_conditions": [
-        "자동 수집 공지"
-      ],
-      "period": {
-        "start": null,
-        "end": null,
-        "always_open": false
-      },
-      "summary": "경영대학 공지 게시판 새 글. 대상·조건은 원문에서 확인",
-      "documents": [],
-      "steps": [
-        "경영대학 공지 원문과 첨부 파일에서 신청 방법 확인"
-      ],
-      "contact": {
-        "department": "경영대학 행정실(원문 확인)",
-        "route": "공개 자료로 확인되지 않음",
-        "source_url": "https://kbiz.khu.ac.kr/biz_kor/user/bbs/BMSR00040/view.do?menuNo=14500101&boardId=560548",
-        "checked_date": "2026-11-30"
-      },
-      "official_url": "https://kbiz.khu.ac.kr/biz_kor/user/bbs/BMSR00040/view.do?menuNo=14500101&boardId=560548",
-      "checked_date": "2026-11-30",
-      "checked_by": "자동 수집(팀원 확인 전)",
-      "status": "후보(미확인)",
-      "note": "매일 0시 경영대학 공지 게시판에서 자동으로 가져온 글. 게시일 2026-11-24. 신청 기간은 원문 확인",
-      "auto": {
-        "source": "college",
-        "posted": "2026-11-24"
-      }
-    },
-    {
-      "id": "auto-college-560547",
-      "name": "[대학원혁신기획팀]2027-1기 S-FUN(Star FacUlty Nurturing) Programs(대학원생 해외연구·연수 지원) 사업 신청 안내",
-      "name_en": "",
-      "category": "교환·해외",
-      "colleges": [
-        "경영대학"
-      ],
-      "years": [
-        "전체"
-      ],
-      "foreign_eligible": "원문 확인",
-      "extra_conditions": [
-        "자동 수집 공지"
-      ],
-      "period": {
-        "start": null,
-        "end": null,
-        "always_open": false
-      },
-      "summary": "경영대학 공지 게시판 새 글. 대상·조건은 원문에서 확인",
-      "documents": [],
-      "steps": [
-        "경영대학 공지 원문과 첨부 파일에서 신청 방법 확인"
-      ],
-      "contact": {
-        "department": "경영대학 행정실(원문 확인)",
-        "route": "공개 자료로 확인되지 않음",
-        "source_url": "https://kbiz.khu.ac.kr/biz_kor/user/bbs/BMSR00040/view.do?menuNo=14500101&boardId=560547",
-        "checked_date": "2026-11-30"
-      },
-      "official_url": "https://kbiz.khu.ac.kr/biz_kor/user/bbs/BMSR00040/view.do?menuNo=14500101&boardId=560547",
-      "checked_date": "2026-11-30",
-      "checked_by": "자동 수집(팀원 확인 전)",
-      "status": "후보(미확인)",
-      "note": "매일 0시 경영대학 공지 게시판에서 자동으로 가져온 글. 게시일 2026-11-24. 신청 기간은 원문 확인",
-      "auto": {
-        "source": "college",
-        "posted": "2026-11-24"
-      }
-    },
-    {
-      "id": "auto-college-558627",
-      "name": "일반대학원 2026학년도 전기(2027년 2월) 졸업예정자 대상 우수학술상 선발 및 신청 안내",
-      "name_en": "",
-      "category": "학사 절차",
-      "colleges": [
-        "경영대학"
-      ],
-      "years": [
-        "전체"
-      ],
-      "foreign_eligible": "원문 확인",
-      "extra_conditions": [
-        "자동 수집 공지"
-      ],
-      "period": {
-        "start": null,
-        "end": null,
-        "always_open": false
-      },
-      "summary": "경영대학 공지 게시판 새 글. 대상·조건은 원문에서 확인",
-      "documents": [],
-      "steps": [
-        "경영대학 공지 원문과 첨부 파일에서 신청 방법 확인"
-      ],
-      "contact": {
-        "department": "경영대학 행정실(원문 확인)",
-        "route": "공개 자료로 확인되지 않음",
-        "source_url": "https://kbiz.khu.ac.kr/biz_kor/user/bbs/BMSR00040/view.do?menuNo=14500101&boardId=558627",
-        "checked_date": "2026-11-30"
-      },
-      "official_url": "https://kbiz.khu.ac.kr/biz_kor/user/bbs/BMSR00040/view.do?menuNo=14500101&boardId=558627",
-      "checked_date": "2026-11-30",
-      "checked_by": "자동 수집(팀원 확인 전)",
-      "status": "후보(미확인)",
-      "note": "매일 0시 경영대학 공지 게시판에서 자동으로 가져온 글. 게시일 2026-11-04. 신청 기간은 원문 확인",
-      "auto": {
-        "source": "college",
-        "posted": "2026-11-04"
-      }
-    },
-    {
       "id": "auto-college-560213",
       "name": "[심리상담센터] 외국인 유학생 맞춤형 심리지원 프로그램 실시 안내",
       "name_en": "",
@@ -893,47 +770,6 @@ window.FINDER_AUTO = {
       "auto": {
         "source": "college",
         "posted": "2026-11-18"
-      }
-    },
-    {
-      "id": "auto-college-559840",
-      "name": "2027년도 서울캠퍼스 직장어린이집 신입원아 모집 안내",
-      "name_en": "",
-      "category": "학사 절차",
-      "colleges": [
-        "이과대학"
-      ],
-      "years": [
-        "전체"
-      ],
-      "foreign_eligible": "원문 확인",
-      "extra_conditions": [
-        "자동 수집 공지"
-      ],
-      "period": {
-        "start": null,
-        "end": null,
-        "always_open": false
-      },
-      "summary": "이과대학 공지 게시판 새 글. 대상·조건은 원문에서 확인",
-      "documents": [],
-      "steps": [
-        "이과대학 공지 원문과 첨부 파일에서 신청 방법 확인"
-      ],
-      "contact": {
-        "department": "이과대학 행정실(원문 확인)",
-        "route": "공개 자료로 확인되지 않음",
-        "source_url": "https://science.khu.ac.kr/science_kor/user/bbs/BMSR00040/view.do?menuNo=1200037&boardId=559840",
-        "checked_date": "2026-11-30"
-      },
-      "official_url": "https://science.khu.ac.kr/science_kor/user/bbs/BMSR00040/view.do?menuNo=1200037&boardId=559840",
-      "checked_date": "2026-11-30",
-      "checked_by": "자동 수집(팀원 확인 전)",
-      "status": "후보(미확인)",
-      "note": "매일 0시 이과대학 공지 게시판에서 자동으로 가져온 글. 게시일 2026-11-17. 신청 기간은 원문 확인",
-      "auto": {
-        "source": "college",
-        "posted": "2026-11-17"
       }
     },
     {
@@ -1057,47 +893,6 @@ window.FINDER_AUTO = {
       "auto": {
         "source": "college",
         "posted": "2026-10-27"
-      }
-    },
-    {
-      "id": "auto-college-560650",
-      "name": "교내장학금(재학생 통합)신청 안내(2027-1학기)",
-      "name_en": "",
-      "category": "장학",
-      "colleges": [
-        "무용학부"
-      ],
-      "years": [
-        "전체"
-      ],
-      "foreign_eligible": "원문 확인",
-      "extra_conditions": [
-        "자동 수집 공지"
-      ],
-      "period": {
-        "start": null,
-        "end": null,
-        "always_open": false
-      },
-      "summary": "무용학부 공지 게시판 새 글. 대상·조건은 원문에서 확인",
-      "documents": [],
-      "steps": [
-        "무용학부 공지 원문과 첨부 파일에서 신청 방법 확인"
-      ],
-      "contact": {
-        "department": "무용학부 행정실(원문 확인)",
-        "route": "공개 자료로 확인되지 않음",
-        "source_url": "https://dance.khu.ac.kr/dance/user/bbs/BMSR00040/view.do?menuNo=300049&boardId=560650",
-        "checked_date": "2026-11-30"
-      },
-      "official_url": "https://dance.khu.ac.kr/dance/user/bbs/BMSR00040/view.do?menuNo=300049&boardId=560650",
-      "checked_date": "2026-11-30",
-      "checked_by": "자동 수집(팀원 확인 전)",
-      "status": "후보(미확인)",
-      "note": "매일 0시 무용학부 공지 게시판에서 자동으로 가져온 글. 게시일 2026-11-25. 신청 기간은 원문 확인",
-      "auto": {
-        "source": "college",
-        "posted": "2026-11-25"
       }
     }
   ]
