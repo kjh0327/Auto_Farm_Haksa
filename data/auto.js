@@ -2,28 +2,22 @@
  * 자동 갱신 결과. crawler/crawl.py 가 매일 만든다. 직접 고치지 않는다.
  */
 window.FINDER_AUTO = {
-  "updated_at": "2026-11-30 10:43",
+  "updated_at": "2026-11-30 10:44",
   "sources": {
     "haksa": {
       "ok": true,
-      "at": "2026-11-30 10:43",
+      "at": "2026-11-30 10:44",
       "events": 74,
-      "matched": 9
+      "matched": 8
     },
     "janghak": {
       "ok": true,
-      "at": "2026-11-30 10:43",
+      "at": "2026-11-30 10:44",
       "rows": 20,
       "added": 12
     }
   },
-  "period_updates": {
-    "item-03": {
-      "start": "2026-04-27",
-      "end": "2026-05-01",
-      "source_name": "교직 이수 신청, 교직 복수전공 이수 신청"
-    }
-  },
+  "period_updates": {},
   "new_items": [
     {
       "id": "auto-janghak-560817",
