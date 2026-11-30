@@ -297,7 +297,8 @@ def build_new_items(rows, items, view_url, today, max_age_days):
 
 # 제목에 이런 말이 있어야 넣는다(행사·교수 소식 등은 뺀다)
 COLLEGE_KEEP = re.compile(r"신청|모집|장학|마감|접수|선발|지원")
-COLLEGE_DROP = re.compile(r"채용|합격자|결과\s*발표|교육생|봉사자|참여자\s*모집|서포터즈|기자단")
+COLLEGE_DROP = re.compile(r"채용|합격자|결과\s*발표|교육생|봉사자|참여자\s*모집|서포터즈|기자단"
+                          r"|박사후|대학원생|어린이집|교직원|학위청구|^\s*일반대학원")  # 학부생 대상이 아닌 글
 
 
 def board_view_url(list_url, board_id):
@@ -365,7 +366,9 @@ def build_college_items(rows, college, list_url, today, max_age_days):
 
 def title_key(title):
     """같은 공지인지 비교하려고 제목을 줄인다: 괄호 속, 강조 기호, '학년도·안내' 같은 말, 기호를 뺀다."""
-    s = re.sub(r"\[[^\]]*\]|\([^)]*\)|⭐[^⭐]*⭐", "", title or "")
+    s = re.sub(r"\[[^\]]*\]|⭐[^⭐]*⭐", "", title or "")
+    while re.search(r"\([^()]*\)", s):  # '(2026.11.24.(화) ~ ...)' 처럼 겹친 괄호도 지운다
+        s = re.sub(r"\([^()]*\)", "", s)
     s = re.sub(r"학년도|년도|안내|공지|공고", "", s)
     return re.sub(r"[^0-9A-Za-z가-힣]", "", s)
 

@@ -133,6 +133,7 @@ COLLEGE = """
 <tr><td>12</td><td>공통</td><td><a href="javascript:view('561003');">2027학년도 1학기 학부-대학원 연계과정 신청 안내</a></td><td>2026-11-17</td></tr>
 <tr><td>11</td><td>공통</td><td><a href="javascript:view('561004');">경희 구성원을 위한 기획 음악회 안내</a></td><td>2026-11-27</td></tr>
 <tr><td>10</td><td>공통</td><td><a href="javascript:view('561005');">[추천채용] 신입사원 모집</a></td><td>2026-11-27</td></tr>
+<tr><td>9</td><td>공통</td><td><a href="javascript:view('561006');">2027학년도 WCPD 박사후연구원 국외연수 지원사업 신청 안내</a></td><td>2026-11-27</td></tr>
 </tbody></table>
 """
 LIST = "https://che.khu.ac.kr/che/user/bbs/BMSR00040/list.do?menuNo=12700018"
@@ -158,6 +159,8 @@ class CollegeTest(unittest.TestCase):
         self.assertTrue(f("2027학년도 1학기 교내장학금 신청안내",
                           "⭐중요⭐2027-1학기 교내장학금 신청 안내(2026.11.24.(화) ~ 2027.1.10.(일))"))
         self.assertTrue(f("교내장학금(재학생 통합)신청 안내(2027-1학기)", "2027학년도 1학기 교내장학금 신청안내"))
+        self.assertTrue(f("교내장학금(재학생 통합)신청 안내(2027-1학기)",
+                          "⭐중요⭐2027-1학기 교내장학금 신청 안내(2026.11.24.(화) ~ 2027.1.10.(일))"))  # 겹친 괄호
         self.assertFalse(f("2027학년도 1학기 교내장학금 신청안내", "2027학년도 1학기 학부-대학원 연계과정 신청 안내"))
 
     def test_merge(self):
