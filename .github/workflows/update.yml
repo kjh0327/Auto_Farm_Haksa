@@ -1,0 +1,73 @@
+name: 찾기표 자동 갱신·배포
+
+on:
+  schedule:
+    - cron: "0 15 * * *"   # 매일 15:00 UTC = 00:00 KST (GitHub 사정으로 몇십 분 늦을 수 있음)
+  workflow_dispatch:        # Actions 탭에서 "Run workflow"로 바로 실행
+  push:
+    branches: [main]        # 팀이 items.js 등을 고쳐 올리면 바로 다시 배포
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: finder-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: crawler/requirements.txt
+
+      - name: 크롤러 준비
+        run: pip install -r crawler/requirements.txt
+
+      - name: 테스트(크롤러·사이트 로직)
+        run: |
+          python -m unittest crawler/test_crawl.py
+          node tests.js
+
+      - name: 학사일정·장학 게시판 읽기
+        if: github.event_name != 'push'
+        run: python crawler/crawl.py
+
+      - name: 바뀐 결과 저장
+        if: github.event_name != 'push'
+        run: |
+          if git diff --quiet -- data/auto.js; then
+            echo "바뀐 내용 없음"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add data/auto.js
+            git commit -m "찾기표 자동 갱신 $(TZ=Asia/Seoul date +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: 배포할 파일 묶기
+        run: |
+          mkdir -p _site
+          cp -r index.html style.css app.js config.js data _site/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

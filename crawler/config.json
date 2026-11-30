@@ -1,0 +1,12 @@
+{
+  "haksa": {
+    "url": "https://haksa.khu.ac.kr/nhaksa/user/contents/view.do?menuNo=21200042",
+    "academic_year": 2026
+  },
+  "janghak": {
+    "list_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/list.do?menuNo=12300032&pageIndex={page}",
+    "view_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId={board_id}",
+    "pages": 2,
+    "max_age_days": 45
+  }
+}
