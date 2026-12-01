@@ -195,6 +195,8 @@
   function start() {
     addSwitcher();
     if (lang === "ko") return;
+    // 브라우저 자동 번역 팝업이 끼어들지 않게 한다(이미 번역된 화면)
+    document.documentElement.setAttribute("translate", "no");
     document.documentElement.lang = LANGS.filter(function (l) { return l.code === lang; })[0].html;
     document.title = tr(document.title);
     translateTree(document.body);
