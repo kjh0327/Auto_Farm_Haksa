@@ -39,6 +39,11 @@ var s = document.createElement("script"); s.src = "tests.js"; document.head.appe
 
 마지막 줄에 `결과: 통과 N개 / 실패 0개`가 나오면 정상이다.
 
+## 언어 선택 (한국어 · English · 中文)
+
+머리말 오른쪽 위에서 언어를 고른다. 주소에 `?lang=en` 또는 `?lang=zh`를 붙여 바로 열 수도 있다.
+화면은 한국어로 그려지고 `i18n/i18n.js`가 번역표(`i18n/dict.js`)대로 글자를 바꾼다. 번역을 고치거나 새 항목 번역을 더할 때는 `i18n/build_dict.py`의 표를 고치고 `python i18n/build_dict.py`를 실행한다. 표에 없는 글(자동 수집된 새 공지 제목 등)은 한국어 그대로 보인다.
+
 ## 자동 갱신과 배포 (GitHub Actions)
 
 `.github/workflows/update.yml`이 **매일 0시(KST)** 에 다음을 하고 GitHub Pages로 배포한다. Claude 사용량은 쓰지 않는다.

@@ -56,7 +56,7 @@ jobs:
       - name: 배포할 파일 묶기
         run: |
           mkdir -p _site
-          cp -r index.html style.css app.js config.js data _site/
+          cp -r index.html style.css app.js config.js data i18n _site/
 
       - uses: actions/upload-pages-artifact@v3
         with:
