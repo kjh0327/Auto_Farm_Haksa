@@ -2,26 +2,26 @@
  * 자동 갱신 결과. crawler/crawl.py 가 매일 만든다. 직접 고치지 않는다.
  */
 window.FINDER_AUTO = {
-  "updated_at": "2026-12-11 16:26",
+  "updated_at": "2026-12-12 16:22",
   "sources": {
     "haksa": {
       "ok": true,
-      "at": "2026-12-11 16:26",
+      "at": "2026-12-12 16:22",
       "events": 74,
       "matched": 8
     },
     "janghak": {
       "ok": true,
-      "at": "2026-12-11 16:26",
+      "at": "2026-12-12 16:22",
       "rows": 20,
       "added": 20
     },
     "colleges": {
       "ok": true,
-      "at": "2026-12-11 16:26",
+      "at": "2026-12-12 16:22",
       "boards": 13,
       "read": 13,
-      "added": 12
+      "added": 11
     }
   },
   "period_updates": {},
@@ -55,10 +55,10 @@ window.FINDER_AUTO = {
         "department": "원문 공지에 적힌 담당 부서",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562564",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562564",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 장학 게시판에서 자동으로 가져온 공지. 게시일 2026-12-11. 기간은 제목에서 읽음",
@@ -96,10 +96,10 @@ window.FINDER_AUTO = {
         "department": "원문 공지에 적힌 담당 부서",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562670",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562670",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 장학 게시판에서 자동으로 가져온 공지. 게시일 2026-12-11. 신청 기간은 원문 확인",
@@ -137,10 +137,10 @@ window.FINDER_AUTO = {
         "department": "원문 공지에 적힌 담당 부서",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562576",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562576",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 장학 게시판에서 자동으로 가져온 공지. 게시일 2026-12-10. 신청 기간은 원문 확인",
@@ -178,10 +178,10 @@ window.FINDER_AUTO = {
         "department": "원문 공지에 적힌 담당 부서",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562572",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562572",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 장학 게시판에서 자동으로 가져온 공지. 게시일 2026-12-10. 신청 기간은 원문 확인",
@@ -219,10 +219,10 @@ window.FINDER_AUTO = {
         "department": "원문 공지에 적힌 담당 부서",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=560090",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=560090",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 장학 게시판에서 자동으로 가져온 공지. 게시일 2026-12-10. 기간은 제목에서 읽음",
@@ -260,10 +260,10 @@ window.FINDER_AUTO = {
         "department": "원문 공지에 적힌 담당 부서",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562492",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562492",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 장학 게시판에서 자동으로 가져온 공지. 게시일 2026-12-10. 신청 기간은 원문 확인",
@@ -301,10 +301,10 @@ window.FINDER_AUTO = {
         "department": "원문 공지에 적힌 담당 부서",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562308",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562308",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 장학 게시판에서 자동으로 가져온 공지. 게시일 2026-12-08. 신청 기간은 원문 확인",
@@ -342,10 +342,10 @@ window.FINDER_AUTO = {
         "department": "원문 공지에 적힌 담당 부서",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562278",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562278",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 장학 게시판에서 자동으로 가져온 공지. 게시일 2026-12-08. 기간은 제목에서 읽음",
@@ -383,10 +383,10 @@ window.FINDER_AUTO = {
         "department": "원문 공지에 적힌 담당 부서",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562219",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562219",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 장학 게시판에서 자동으로 가져온 공지. 게시일 2026-12-08. 신청 기간은 원문 확인",
@@ -424,10 +424,10 @@ window.FINDER_AUTO = {
         "department": "원문 공지에 적힌 담당 부서",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562139",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562139",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 장학 게시판에서 자동으로 가져온 공지. 게시일 2026-12-07. 신청 기간은 원문 확인",
@@ -465,10 +465,10 @@ window.FINDER_AUTO = {
         "department": "원문 공지에 적힌 담당 부서",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562137",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562137",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 장학 게시판에서 자동으로 가져온 공지. 게시일 2026-12-07. 신청 기간은 원문 확인",
@@ -506,10 +506,10 @@ window.FINDER_AUTO = {
         "department": "원문 공지에 적힌 담당 부서",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=561903",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=561903",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 장학 게시판에서 자동으로 가져온 공지. 게시일 2026-12-07. 기간은 제목에서 읽음",
@@ -547,10 +547,10 @@ window.FINDER_AUTO = {
         "department": "원문 공지에 적힌 담당 부서",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562064",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562064",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 장학 게시판에서 자동으로 가져온 공지. 게시일 2026-12-07. 신청 기간은 원문 확인",
@@ -588,10 +588,10 @@ window.FINDER_AUTO = {
         "department": "원문 공지에 적힌 담당 부서",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562007",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=562007",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 장학 게시판에서 자동으로 가져온 공지. 게시일 2026-12-07. 신청 기간은 원문 확인",
@@ -629,10 +629,10 @@ window.FINDER_AUTO = {
         "department": "원문 공지에 적힌 담당 부서",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=561904",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=561904",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 장학 게시판에서 자동으로 가져온 공지. 게시일 2026-12-07. 기간은 제목에서 읽음",
@@ -670,10 +670,10 @@ window.FINDER_AUTO = {
         "department": "원문 공지에 적힌 담당 부서",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=561806",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=561806",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 장학 게시판에서 자동으로 가져온 공지. 게시일 2026-12-04. 신청 기간은 원문 확인",
@@ -711,10 +711,10 @@ window.FINDER_AUTO = {
         "department": "원문 공지에 적힌 담당 부서",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=561665",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=561665",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 장학 게시판에서 자동으로 가져온 공지. 게시일 2026-12-03. 신청 기간은 원문 확인",
@@ -752,10 +752,10 @@ window.FINDER_AUTO = {
         "department": "원문 공지에 적힌 담당 부서",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=561607",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=561607",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 장학 게시판에서 자동으로 가져온 공지. 게시일 2026-12-03. 신청 기간은 원문 확인",
@@ -793,10 +793,10 @@ window.FINDER_AUTO = {
         "department": "원문 공지에 적힌 담당 부서",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=561377",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=561377",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 장학 게시판에서 자동으로 가져온 공지. 게시일 2026-12-02. 신청 기간은 원문 확인",
@@ -834,10 +834,10 @@ window.FINDER_AUTO = {
         "department": "원문 공지에 적힌 담당 부서",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=561228",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://janghak.khu.ac.kr/janghak/user/bbs/BMSR00040/view.do?menuNo=12300032&boardId=561228",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 장학 게시판에서 자동으로 가져온 공지. 게시일 2026-12-01. 신청 기간은 원문 확인",
@@ -878,10 +878,10 @@ window.FINDER_AUTO = {
         "department": "문과대학 행정실(원문 확인)",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://human.khu.ac.kr/human_kor/user/bbs/BMSR00040/view.do?menuNo=15800019&boardId=562648",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://human.khu.ac.kr/human_kor/user/bbs/BMSR00040/view.do?menuNo=15800019&boardId=562648",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 문과대학 공지 게시판에서 자동으로 가져온 글. 게시일 2026-12-11. 신청 기간은 원문 확인",
@@ -923,10 +923,10 @@ window.FINDER_AUTO = {
         "department": "정경대학 행정실(원문 확인)",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://khsma.khu.ac.kr/khsma/user/bbs/BMSR00040/view.do?menuNo=500020&boardId=561838",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://khsma.khu.ac.kr/khsma/user/bbs/BMSR00040/view.do?menuNo=500020&boardId=561838",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 정경대학 공지 게시판에서 자동으로 가져온 글. 게시일 2026-12-04. 신청 기간은 원문 확인",
@@ -964,10 +964,10 @@ window.FINDER_AUTO = {
         "department": "정경대학 행정실(원문 확인)",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://khsma.khu.ac.kr/khsma/user/bbs/BMSR00040/view.do?menuNo=500020&boardId=558380",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://khsma.khu.ac.kr/khsma/user/bbs/BMSR00040/view.do?menuNo=500020&boardId=558380",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 정경대학 공지 게시판에서 자동으로 가져온 글. 게시일 2026-11-03. 신청 기간은 원문 확인",
@@ -1008,10 +1008,10 @@ window.FINDER_AUTO = {
         "department": "정경대학 행정실(원문 확인)",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://khsma.khu.ac.kr/khsma/user/bbs/BMSR00040/view.do?menuNo=500021&boardId=561674",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://khsma.khu.ac.kr/khsma/user/bbs/BMSR00040/view.do?menuNo=500021&boardId=561674",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 정경대학 공지 게시판에서 자동으로 가져온 글. 게시일 2026-12-03. 신청 기간은 원문 확인",
@@ -1050,10 +1050,10 @@ window.FINDER_AUTO = {
         "department": "정경대학 행정실(원문 확인)",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://khsma.khu.ac.kr/khsma/user/bbs/BMSR00040/view.do?menuNo=500021&boardId=561469",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://khsma.khu.ac.kr/khsma/user/bbs/BMSR00040/view.do?menuNo=500021&boardId=561469",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 정경대학 공지 게시판에서 자동으로 가져온 글. 게시일 2026-12-02. 신청 기간은 원문 확인",
@@ -1091,10 +1091,10 @@ window.FINDER_AUTO = {
         "department": "호텔관광대학 행정실(원문 확인)",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://hot.khu.ac.kr/hot20_kor/user/bbs/BMSR00040/view.do?menuNo=10900107&boardId=560587",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://hot.khu.ac.kr/hot20_kor/user/bbs/BMSR00040/view.do?menuNo=10900107&boardId=560587",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 호텔관광대학 공지 게시판에서 자동으로 가져온 글. 게시일 2026-11-24. 신청 기간은 원문 확인",
@@ -1133,10 +1133,10 @@ window.FINDER_AUTO = {
         "department": "이과대학 행정실(원문 확인)",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://science.khu.ac.kr/science_kor/user/bbs/BMSR00040/view.do?menuNo=1200037&boardId=562182",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://science.khu.ac.kr/science_kor/user/bbs/BMSR00040/view.do?menuNo=1200037&boardId=562182",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 이과대학 공지 게시판에서 자동으로 가져온 글. 게시일 2026-12-08. 신청 기간은 원문 확인",
@@ -1174,10 +1174,10 @@ window.FINDER_AUTO = {
         "department": "이과대학 행정실(원문 확인)",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://science.khu.ac.kr/science_kor/user/bbs/BMSR00040/view.do?menuNo=1200037&boardId=560213",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://science.khu.ac.kr/science_kor/user/bbs/BMSR00040/view.do?menuNo=1200037&boardId=560213",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 이과대학 공지 게시판에서 자동으로 가져온 글. 게시일 2026-11-23. 신청 기간은 원문 확인",
@@ -1216,10 +1216,10 @@ window.FINDER_AUTO = {
         "department": "생활과학대학 행정실(원문 확인)",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://che.khu.ac.kr/che/user/bbs/BMSR00040/view.do?menuNo=12700018&boardId=560641",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://che.khu.ac.kr/che/user/bbs/BMSR00040/view.do?menuNo=12700018&boardId=560641",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 생활과학대학 공지 게시판에서 자동으로 가져온 글. 게시일 2026-11-25. 신청 기간은 원문 확인",
@@ -1257,10 +1257,10 @@ window.FINDER_AUTO = {
         "department": "약학대학 행정실(원문 확인)",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://pharm.khu.ac.kr/pharm_kor/user/bbs/BMSR00040/view.do?menuNo=3900106&boardId=561427",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://pharm.khu.ac.kr/pharm_kor/user/bbs/BMSR00040/view.do?menuNo=3900106&boardId=561427",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 약학대학 공지 게시판에서 자동으로 가져온 글. 게시일 2026-12-02. 신청 기간은 원문 확인",
@@ -1298,57 +1298,16 @@ window.FINDER_AUTO = {
         "department": "약학대학 행정실(원문 확인)",
         "route": "공개 자료로 확인되지 않음",
         "source_url": "https://pharm.khu.ac.kr/pharm_kor/user/bbs/BMSR00040/view.do?menuNo=3900106&boardId=561426",
-        "checked_date": "2026-12-11"
+        "checked_date": "2026-12-12"
       },
       "official_url": "https://pharm.khu.ac.kr/pharm_kor/user/bbs/BMSR00040/view.do?menuNo=3900106&boardId=561426",
-      "checked_date": "2026-12-11",
+      "checked_date": "2026-12-12",
       "checked_by": "자동 수집(팀원 확인 전)",
       "status": "후보(미확인)",
       "note": "매일 0시 약학대학 공지 게시판에서 자동으로 가져온 글. 게시일 2026-12-02. 신청 기간은 원문 확인",
       "auto": {
         "source": "college",
         "posted": "2026-12-02"
-      }
-    },
-    {
-      "id": "auto-college-557681",
-      "name": "[2026학년 동계 베트남 학생 해외봉사단(쿠스커스 2기) 모집]",
-      "name_en": "",
-      "category": "교환·해외",
-      "colleges": [
-        "미술대학"
-      ],
-      "years": [
-        "전체"
-      ],
-      "foreign_eligible": "원문 확인",
-      "extra_conditions": [
-        "자동 수집 공지"
-      ],
-      "period": {
-        "start": null,
-        "end": null,
-        "always_open": false
-      },
-      "summary": "미술대학 공지 게시판 새 글. 대상·조건은 원문에서 확인",
-      "documents": [],
-      "steps": [
-        "미술대학 공지 원문과 첨부 파일에서 신청 방법 확인"
-      ],
-      "contact": {
-        "department": "미술대학 행정실(원문 확인)",
-        "route": "공개 자료로 확인되지 않음",
-        "source_url": "https://khuart.khu.ac.kr/khuart/user/bbs/BMSR00040/view.do?menuNo=1400031&boardId=557681",
-        "checked_date": "2026-12-11"
-      },
-      "official_url": "https://khuart.khu.ac.kr/khuart/user/bbs/BMSR00040/view.do?menuNo=1400031&boardId=557681",
-      "checked_date": "2026-12-11",
-      "checked_by": "자동 수집(팀원 확인 전)",
-      "status": "후보(미확인)",
-      "note": "매일 0시 미술대학 공지 게시판에서 자동으로 가져온 글. 게시일 2026-10-27. 신청 기간은 원문 확인",
-      "auto": {
-        "source": "college",
-        "posted": "2026-10-27"
       }
     }
   ]
